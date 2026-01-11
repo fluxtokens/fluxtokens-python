@@ -1,0 +1,74 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fluxtokens"
+version = "1.0.0"
+description = "Official FluxTokens API SDK - Access GPT-4.1, Gemini 2.5 and more at 30% lower cost"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.8"
+authors = [
+    { name = "FluxTokens", email = "support@fluxtokens.io" }
+]
+keywords = [
+    "fluxtokens",
+    "openai",
+    "gpt",
+    "gpt-4",
+    "gemini",
+    "llm",
+    "ai",
+    "api",
+    "sdk",
+    "chat",
+    "completions"
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Typing :: Typed",
+]
+dependencies = [
+    "httpx>=0.25.0",
+    "pydantic>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-httpx>=0.22.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0.0",
+]
+
+[project.urls]
+Homepage = "https://fluxtokens.io"
+Documentation = "https://fluxtokens.io/docs"
+Repository = "https://github.com/fluxtokens/fluxtokens-python"
+Issues = "https://github.com/fluxtokens/fluxtokens-python/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["fluxtokens"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py38"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[tool.mypy]
+python_version = "3.8"
+strict = true
